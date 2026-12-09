@@ -14,7 +14,7 @@ from waflib.Errors import BuildError, ConfigurationError
 
 def depends(dep):
     # we can't build the full stack in the wafer app
-    if (os.environ.get("SINGULARITY_APPNAME") is None) or ("wafer" not in os.environ.get("SINGULARITY_APPNAME")):
+    if (os.environ.get("APPTAINER_APPNAME") is None) or ("wafer" not in os.environ.get("APPTAINER_APPNAME")):
         dep("libnux", "tests")
 
     dep("hate")
